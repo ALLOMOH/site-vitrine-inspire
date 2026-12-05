@@ -1,0 +1,87 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+/* Palette inspirée des sites éditoriaux primés : un papier chaud, une encre
+   presque noire et une seule couleur d'accent, utilisée avec parcimonie. */
+@theme {
+  --color-paper: #f1ebe1;
+  --color-paper-dark: #e6ddcf;
+  --color-ink: #141210;
+  --color-ink-soft: #3a352f;
+  --color-clay: #c4572e;
+  --color-clay-deep: #a8461f; /* pour le petit texte : contraste AA sur papier */
+  --color-sand: #d9b88f;
+  --color-moss: #5d6b4f;
+
+  --font-display: 'Fraunces Variable', 'Georgia', serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+/* Lenis : styles recommandés par la librairie. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Grain de papier très léger, posé sur toute la page. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* Bandeau défilant : piloté en CSS, arrêté si l'utilisateur limite les animations. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
